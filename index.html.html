@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>엑셀 왕초보 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F6FB;
+    --card:#FFFFFF;
+    --border:#E2E8F0;
+    --ink:#1E2A3A;
+    --ink-soft:#66707F;
+    --accent:#3457D5;
+    --accent-bg:#E9EEFC;
+    --kbd-bg:#EEF1F6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    font-family:'Noto Sans KR', sans-serif;
+    color:var(--ink);
+    padding:24px 16px 80px;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  header{margin-bottom:18px;}
+  h1{
+    font-family:'Noto Serif KR', serif;
+    font-weight:700;
+    font-size:25px;
+    margin:0 0 6px;
+    letter-spacing:-0.02em;
+  }
+  .subtitle{
+    font-size:15px;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+
+  .search-box{
+    position:relative;
+    margin:20px 0 12px;
+  }
+  .search-box input{
+    width:100%;
+    padding:14px 16px 14px 44px;
+    border:1.5px solid var(--border);
+    border-radius:10px;
+    background:var(--card);
+    font-size:16px;
+    font-family:'Noto Sans KR', sans-serif;
+    color:var(--ink);
+  }
+  .search-box input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);}
+  .search-box .icon{
+    position:absolute;
+    left:14px;top:50%;
+    transform:translateY(-50%);
+    color:var(--ink-soft);
+    font-size:17px;
+    pointer-events:none;
+  }
+
+  .popular{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+    margin-bottom:24px;
+    font-size:13px;
+  }
+  .popular .label{color:var(--ink-soft);margin-right:2px;}
+  .chip{
+    border:1px solid var(--border);
+    background:var(--card);
+    border-radius:20px;
+    padding:6px 13px;
+    font-size:13px;
+    cursor:pointer;
+    color:var(--ink);
+  }
+  .chip:hover{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);}
+
+  .result-count{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+  }
+
+  .category-block{margin-bottom:26px;}
+  .category-title{
+    font-size:14px;
+    font-weight:700;
+    color:var(--accent);
+    margin-bottom:10px;
+    padding-bottom:6px;
+    border-bottom:1.5px solid var(--accent-bg);
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    margin-bottom:8px;
+    overflow:hidden;
+  }
+  .card-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:14px 16px;
+    cursor:pointer;
+  }
+  .card-head:hover{background:#FAFBFD;}
+  .card-title-group{display:flex;flex-direction:column;gap:3px;}
+  .card-title{
+    font-size:16px;
+    font-weight:700;
+  }
+  .card-summary{
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .card-fn{
+    font-family:'Roboto Mono', monospace;
+    font-size:12.5px;
+    color:var(--accent);
+    background:var(--accent-bg);
+    padding:2px 8px;
+    border-radius:5px;
+    white-space:nowrap;
+  }
+  .chevron{
+    font-size:14px;
+    color:var(--ink-soft);
+    transition:transform 0.15s ease;
+    flex-shrink:0;
+  }
+  .card.open .chevron{transform:rotate(90deg);}
+  .card-body{
+    display:none;
+    padding:0 16px 16px;
+    border-top:1px solid var(--border);
+  }
+  .card.open .card-body{display:block;padding-top:12px;}
+  .card-body ol{
+    margin:0 0 10px;
+    padding-left:20px;
+    font-size:14.5px;
+    line-height:1.7;
+  }
+  .card-body ol li{margin-bottom:4px;}
+  .example-box{
+    background:var(--kbd-bg);
+    border-radius:8px;
+    padding:10px 12px;
+    font-family:'Roboto Mono', monospace;
+    font-size:13.5px;
+    color:var(--ink);
+    margin-bottom:10px;
+    white-space:pre-wrap;
+  }
+  .example-box .ex-label{
+    display:block;
+    font-family:'Noto Sans KR', sans-serif;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    margin-bottom:4px;
+  }
+  .shortcut-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  kbd{
+    font-family:'Roboto Mono', monospace;
+    background:var(--kbd-bg);
+    border:1px solid var(--border);
+    border-bottom-width:2px;
+    border-radius:5px;
+    padding:2px 7px;
+    font-size:12.5px;
+    color:var(--ink);
+  }
+
+  .empty{
+    text-align:center;
+    padding:50px 20px;
+    color:var(--ink-soft);
+    font-size:15px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>엑셀 왕초보 가이드</h1>
+    <div class="subtitle">궁금한 기능을 검색해보세요. 함수 이름, 하고 싶은 작업을 입력하면 바로 찾을 수 있어요.</div>
+  </header>
+
+  <div class="search-box">
+    <span class="icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="예: 합계, VLOOKUP, 필터, 셀 병합...">
+  </div>
+
+  <div class="popular">
+    <span class="label">인기 검색어</span>
+    <span class="chip" data-q="줄바꿈">셀 안 줄바꿈</span>
+    <span class="chip" data-q="SUM">SUM</span>
+    <span class="chip" data-q="IF">IF</span>
+    <span class="chip" data-q="VLOOKUP">VLOOKUP</span>
+    <span class="chip" data-q="필터">필터</span>
+    <span class="chip" data-q="조건부 서식">조건부 서식</span>
+    <span class="chip" data-q="차트">차트</span>
+  </div>
+
+  <div class="result-count" id="resultCount"></div>
+  <div id="results"></div>
+
+</div>
+
+<script>
+const guide = [
+  {
+    id:"enter-edit", category:"기본 조작", title:"셀에 값 입력하고 확정하기", fn:null,
+    keywords:["입력","타이핑","엔터","탭"],
+    summary:"셀에 글자나 숫자를 치고 확정하는 가장 기본적인 방법",
+    steps:[
+      "입력할 셀을 클릭한 뒤 바로 타이핑을 시작하면 내용이 입력돼요.",
+      "Enter를 누르면 입력이 확정되고 바로 아래 셀로 이동해요.",
+      "Tab을 누르면 입력이 확정되고 오른쪽 셀로 이동해요.",
+      "입력 중에 Esc를 누르면 입력을 취소하고 원래 값으로 되돌아가요."
+    ],
+    shortcuts:[["Enter"],["Tab"],["Esc"]]
+  },
+  {
+    id:"linebreak", category:"기본 조작", title:"같은 셀 안에서 줄 바꾸기", fn:null,
+    keywords:["줄바꿈","alt enter","엔터","한 셀 안에서 여러 줄"],
+    summary:"셀 하나 안에서 다음 줄로 넘어가고 싶을 때 (Alt + Enter)",
+    steps:[
+      "줄을 바꾸고 싶은 위치에서 Alt + Enter 를 눌러요.",
+      "그냥 Enter를 누르면 입력이 끝나고 아래 셀로 넘어가버리니, 같은 셀 안에서 줄만 바꾸려면 꼭 Alt + Enter를 사용해야 해요.",
+      "줄바꿈을 넣은 셀은 자동으로 여러 줄이 표시되도록 높이가 늘어나요."
+    ],
+    shortcuts:[["Alt","Enter"]]
+  },
+  {
+    id:"edit-existing", category:"기본 조작", title:"이미 입력한 내용 수정하기", fn:null,
+    keywords:["수정","고치기","더블클릭","f2"],
+    summary:"셀에 이미 있는 내용을 지우지 않고 이어서 고치는 방법",
+    steps:[
+      "수정할 셀을 더블클릭하면 셀 안에 커서가 생기고 바로 수정할 수 있어요.",
+      "또는 셀을 클릭한 뒤 F2를 눌러도 같은 상태가 돼요.",
+      "그냥 타이핑을 시작하면 기존 내용이 전부 지워지고 새로 입력되니 주의하세요."
+    ],
+    shortcuts:[["F2"]]
+  },
+  {
+    id:"undo-redo", category:"기본 조작", title:"실행 취소하고 다시 실행하기", fn:null,
+    keywords:["실행취소","되돌리기","undo","redo"],
+    summary:"방금 한 작업을 되돌리거나, 되돌린 작업을 다시 실행하기",
+    steps:[
+      "실수했을 때 Ctrl + Z 를 누르면 바로 전 상태로 되돌아가요. 여러 번 누르면 계속 이전으로 돌아가요.",
+      "너무 많이 되돌렸다면 Ctrl + Y 를 눌러 다시 실행할 수 있어요."
+    ],
+    shortcuts:[["Ctrl","Z"],["Ctrl","Y"]]
+  },
+  {
+    id:"multi-select", category:"기본 조작", title:"여러 셀 한 번에 선택하기", fn:null,
+    keywords:["여러 셀 선택","드래그","shift 클릭","ctrl 클릭"],
+    summary:"떨어져 있거나 이어져 있는 여러 셀을 동시에 선택하는 방법",
+    steps:[
+      "이어진 범위를 선택하려면 시작 셀을 클릭한 채로 원하는 곳까지 드래그해요.",
+      "시작 셀을 클릭하고 마지막 셀을 Shift + 클릭 하면 그 사이 전체가 선택돼요.",
+      "떨어져 있는 셀들을 함께 선택하려면 Ctrl 을 누른 채로 하나씩 클릭해요."
+    ],
+    shortcuts:[["Shift","클릭"],["Ctrl","클릭"]]
+  },
+  {
+    id:"col-width", category:"기본 조작", title:"열 너비, 행 높이 조절하기", fn:null,
+    keywords:["열 너비","행 높이","칸 크기","autofit"],
+    summary:"글자가 잘려 보일 때 칸의 크기를 늘리거나, 내용에 맞게 자동 조절하기",
+    steps:[
+      "열 머리글(A, B, C...) 사이의 경계선에 마우스를 올리면 커서가 화살표 모양으로 바뀌어요. 그 상태로 드래그하면 너비가 바뀌어요.",
+      "경계선을 더블클릭하면 그 열의 내용 중 가장 긴 글자에 맞춰 너비가 자동으로 조절돼요.",
+      "행 높이도 같은 방법으로 행 번호 사이의 경계선을 드래그하면 돼요."
+    ]
+  },
+  {
+    id:"wrap-text", category:"기본 조작", title:"긴 글자 잘리지 않게 자동으로 줄바꿈하기", fn:null,
+    keywords:["텍스트 줄바꿈","자동 줄바꿈","wrap text","글자 잘림"],
+    summary:"셀 너비보다 긴 내용을 셀 안에서 여러 줄로 자동으로 보여주기",
+    steps:[
+      "긴 글자가 옆 셀을 침범하거나 잘려 보이는 셀을 선택해요.",
+      "홈 탭에서 '자동 줄 바꿈' 버튼을 눌러요.",
+      "Alt + Enter가 '내가 원하는 위치'에서 줄을 바꾸는 것이라면, 자동 줄 바꿈은 '셀 너비에 맞춰' 저절로 줄이 바뀌는 기능이에요."
+    ]
+  },
+  {
+    id:"freeze-panes", category:"기본 조작", title:"스크롤해도 머리글 항상 보이게 하기 (틀 고정)", fn:null,
+    keywords:["틀고정","머리글 고정","스크롤","첫 행 고정"],
+    summary:"표가 길어져도 제목 행이나 열이 화면에서 사라지지 않게 고정하기",
+    steps:[
+      "고정하고 싶은 기준 바로 아래, 오른쪽 셀을 클릭해요 (예: 첫 행만 고정하려면 A2를 클릭).",
+      "보기 탭에서 '틀 고정' > '틀 고정'을 선택해요.",
+      "이제 아래로 스크롤해도 기준으로 삼은 행이나 열은 항상 화면에 보여요."
+    ]
+  },
+  {
+    id:"today-date", category:"기본 조작", title:"오늘 날짜 빠르게 입력하기", fn:null,
+    keywords:["오늘 날짜","날짜 입력","ctrl 세미콜론"],
+    summary:"매번 날짜를 직접 타이핑하지 않고 단축키로 넣기",
+    steps:[
+      "날짜를 입력할 셀을 클릭해요.",
+      "Ctrl + ; (세미콜론) 을 누르면 오늘 날짜가 바로 입력돼요."
+    ],
+    shortcuts:[["Ctrl",";"]]
+  },
+  {
+    id:"select-move", category:"기본 조작", title:"셀 선택하고 이동하기", fn:null,
+    keywords:["셀 선택","이동","화살표","클릭"],
+    summary:"마우스와 키보드로 원하는 셀로 이동하는 방법",
+    steps:[
+      "셀을 클릭하면 그 셀이 선택돼요 (테두리가 굵게 표시됨).",
+      "화살표 키(↑↓←→)를 누르면 한 칸씩 이동해요.",
+      "Ctrl + 화살표 키를 누르면 데이터가 있는 방향의 끝까지 한 번에 이동해요.",
+      "이름 상자(왼쪽 위 칸)에 'A1'처럼 셀 주소를 입력하고 Enter를 누르면 바로 그 셀로 이동해요."
+    ],
+    shortcuts:[["Ctrl","↑/↓/←/→"],["Ctrl","Home"]]
+  },
+  {
+    id:"copy-paste", category:"기본 조작", title:"복사하고 붙여넣기", fn:null,
+    keywords:["복사","붙여넣기","자르기"],
+    summary:"셀 내용을 다른 곳에 그대로, 또는 값만 붙여넣기",
+    steps:[
+      "복사할 셀(또는 범위)을 선택한 뒤 Ctrl + C 를 눌러요.",
+      "붙여넣을 셀을 클릭하고 Ctrl + V 를 누르면 그대로 복사돼요.",
+      "수식 대신 값만 붙이고 싶다면 Ctrl + Alt + V 로 '선택하여 붙여넣기' 창을 열고 '값'을 선택하세요."
+    ],
+    shortcuts:[["Ctrl","C"],["Ctrl","V"],["Ctrl","Alt","V"]]
+  },
+  {
+    id:"autofill", category:"기본 조작", title:"자동 채우기로 반복 입력 줄이기", fn:null,
+    keywords:["자동채우기","드래그","연속 데이터","날짜 채우기"],
+    summary:"셀 오른쪽 아래 점을 드래그해서 숫자나 날짜, 수식을 자동으로 채우기",
+    steps:[
+      "채우고 싶은 값을 입력한 셀을 선택해요.",
+      "셀 오른쪽 아래 모서리에 마우스를 올리면 십자(+) 모양이 나타나요.",
+      "그 상태로 원하는 방향까지 드래그하면 같은 값 또는 규칙에 따라 늘어난 값(1, 2, 3...)이 채워져요.",
+      "숫자 두 칸에 1, 2를 입력하고 함께 선택한 뒤 드래그하면 3, 4, 5... 순서로 자동 채워져요."
+    ],
+    shortcuts:[]
+  },
+  {
+    id:"sum", category:"계산과 함수", title:"합계 구하기 (SUM)", fn:"SUM",
+    keywords:["합계","더하기","자동합계","sum"],
+    summary:"선택한 범위의 숫자를 모두 더하는 가장 기본 함수",
+    steps:[
+      "합계를 표시할 빈 셀을 클릭해요.",
+      "=SUM( 을 입력하고 더할 범위를 마우스로 드래그해서 선택해요.",
+      "괄호를 닫고 Enter를 누르면 합계가 계산돼요.",
+      "간단하게는 범위를 선택한 뒤 홈 탭의 '자동 합계(Σ)' 버튼을 눌러도 돼요."
+    ],
+    example:{label:"예시: B2부터 B10까지 합계", code:"=SUM(B2:B10)"},
+    shortcuts:[["Alt","="]]
+  },
+  {
+    id:"average", category:"계산과 함수", title:"평균 구하기 (AVERAGE)", fn:"AVERAGE",
+    keywords:["평균","average"],
+    summary:"선택한 범위의 숫자 평균값을 계산",
+    steps:[
+      "평균을 표시할 셀을 클릭해요.",
+      "=AVERAGE( 를 입력하고 범위를 드래그해서 선택해요.",
+      "괄호를 닫고 Enter를 누르면 평균이 계산돼요."
+    ],
+    example:{label:"예시: B2부터 B10까지 평균", code:"=AVERAGE(B2:B10)"}
+  },
+  {
+    id:"maxmin", category:"계산과 함수", title:"최댓값과 최솟값 찾기 (MAX / MIN)", fn:"MAX / MIN",
+    keywords:["최댓값","최솟값","max","min"],
+    summary:"범위 안에서 가장 크거나 작은 값을 찾기",
+    steps:[
+      "값을 표시할 셀을 클릭해요.",
+      "가장 큰 값은 =MAX(범위), 가장 작은 값은 =MIN(범위)를 입력해요.",
+      "Enter를 누르면 결과가 표시돼요."
+    ],
+    example:{label:"예시", code:"=MAX(B2:B10)\n=MIN(B2:B10)"}
+  },
+  {
+    id:"count", category:"계산과 함수", title:"개수 세기 (COUNT / COUNTA)", fn:"COUNT / COUNTA",
+    keywords:["개수","세기","count","counta"],
+    summary:"숫자가 입력된 셀 개수, 또는 비어있지 않은 셀 개수 세기",
+    steps:[
+      "숫자가 입력된 셀 개수만 세려면 =COUNT(범위) 를 사용해요.",
+      "글자든 숫자든 비어있지 않은 셀을 모두 세려면 =COUNTA(범위) 를 사용해요."
+    ],
+    example:{label:"예시", code:"=COUNT(B2:B10)\n=COUNTA(B2:B10)"}
+  },
+  {
+    id:"if", category:"계산과 함수", title:"조건에 따라 다른 값 표시하기 (IF)", fn:"IF",
+    keywords:["조건문","if","만약"],
+    summary:"조건이 참인지 거짓인지에 따라 다른 결과를 표시",
+    steps:[
+      "결과를 표시할 셀을 클릭해요.",
+      "=IF(조건, 참일 때 값, 거짓일 때 값) 형태로 입력해요.",
+      "조건에는 비교 연산자(>, <, =, >=, <=)를 사용할 수 있어요."
+    ],
+    example:{label:"예시: 점수가 60 이상이면 합격, 아니면 불합격", code:'=IF(B2>=60,"합격","불합격")'}
+  },
+  {
+    id:"sumif", category:"계산과 함수", title:"조건에 맞는 값만 합계 내기 (SUMIF)", fn:"SUMIF",
+    keywords:["조건부 합계","sumif"],
+    summary:"특정 조건을 만족하는 셀들만 골라서 합계",
+    steps:[
+      "결과를 표시할 셀을 클릭해요.",
+      "=SUMIF(조건 범위, 조건, 합계 범위) 순서로 입력해요."
+    ],
+    example:{label:"예시: 부서가 '영업'인 사람들의 매출 합계 (A열=부서, B열=매출)", code:'=SUMIF(A2:A20,"영업",B2:B20)'}
+  },
+  {
+    id:"countif", category:"계산과 함수", title:"조건에 맞는 셀 개수 세기 (COUNTIF)", fn:"COUNTIF",
+    keywords:["조건부 개수","countif"],
+    summary:"특정 조건을 만족하는 셀의 개수만 세기",
+    steps:[
+      "결과를 표시할 셀을 클릭해요.",
+      "=COUNTIF(범위, 조건) 순서로 입력해요."
+    ],
+    example:{label:"예시: 점수가 90 이상인 학생 수", code:'=COUNTIF(B2:B20,">=90")'}
+  },
+  {
+    id:"vlookup", category:"계산과 함수", title:"다른 표에서 값 찾아오기 (VLOOKUP)", fn:"VLOOKUP",
+    keywords:["찾기","조회","vlookup","xlookup"],
+    summary:"기준값으로 다른 표에서 원하는 열의 값을 가져오기",
+    steps:[
+      "결과를 표시할 셀을 클릭해요.",
+      "=VLOOKUP(찾을 값, 찾을 표 범위, 가져올 열 번호, 0) 순서로 입력해요. 마지막 0은 정확히 일치하는 값을 찾으라는 의미예요.",
+      "표 범위의 첫 번째 열에 찾을 값이 있어야 정상적으로 작동해요."
+    ],
+    example:{label:"예시: A열의 사번으로 C열의 이름 찾아오기 (표는 A2:C100)", code:"=VLOOKUP(A2,A2:C100,3,0)"}
+  },
+  {
+    id:"absolute-ref", category:"계산과 함수", title:"수식 복사해도 안 변하게 고정하기 ($ 절대참조)", fn:"$",
+    keywords:["절대참조","달러","$기호","고정"],
+    summary:"수식을 다른 셀에 복사할 때 특정 셀 주소가 바뀌지 않도록 고정",
+    steps:[
+      "고정하고 싶은 셀 주소 앞에 $ 기호를 붙여요. 예: A1 → $A$1",
+      "행만 고정하려면 A$1, 열만 고정하려면 $A1처럼 써요.",
+      "수식 입력 중 셀 주소를 클릭한 상태에서 F4 키를 누르면 $ 기호가 자동으로 붙어요(반복해서 누르면 형태가 바뀌어요)."
+    ],
+    example:{label:"예시: B2에 있는 세율을 모든 행에 고정해서 곱하기", code:"=A2*$B$2"},
+    shortcuts:[["F4"]]
+  },
+  {
+    id:"number-format", category:"서식 꾸미기", title:"숫자 서식 지정하기 (통화, 백분율, 콤마)", fn:null,
+    keywords:["숫자 서식","통화","백분율","콤마","천단위"],
+    summary:"숫자를 원화, 퍼센트, 천 단위 콤마 등으로 보기 좋게 표시",
+    steps:[
+      "서식을 바꿀 셀(범위)을 선택해요.",
+      "홈 탭에서 '회계 표시 형식(₩)', '백분율(%)', '쉼표(,)' 버튼을 눌러요.",
+      "더 세밀하게 조정하려면 Ctrl + 1 을 눌러 '셀 서식' 창에서 원하는 형식을 선택해요."
+    ],
+    shortcuts:[["Ctrl","1"]]
+  },
+  {
+    id:"border-fill", category:"서식 꾸미기", title:"테두리와 셀 색 채우기", fn:null,
+    keywords:["테두리","셀 색","배경색","채우기"],
+    summary:"표를 보기 좋게 만들기 위해 테두리를 긋고 배경색을 넣기",
+    steps:[
+      "범위를 선택한 뒤 홈 탭의 테두리 아이콘(격자 모양)을 눌러 원하는 테두리 스타일을 선택해요.",
+      "같은 줄에 있는 페인트통 모양 아이콘으로 셀 배경색을 지정할 수 있어요."
+    ]
+  },
+  {
+    id:"conditional-format", category:"서식 꾸미기", title:"조건부 서식으로 자동 강조하기", fn:null,
+    keywords:["조건부 서식","강조","색칠","하이라이트"],
+    summary:"조건에 맞는 셀을 자동으로 색칠하거나 강조 표시",
+    steps:[
+      "서식을 적용할 범위를 선택해요.",
+      "홈 탭 > 조건부 서식 > '셀 강조 규칙' 또는 '상위/하위 규칙'을 선택해요.",
+      "예를 들어 '보다 큼'을 선택하고 기준값을 입력하면, 그 값보다 큰 셀이 자동으로 색칠돼요.",
+      "직접 규칙을 만들고 싶다면 '새 규칙'에서 수식을 사용할 수도 있어요."
+    ]
+  },
+  {
+    id:"merge-cell", category:"서식 꾸미기", title:"셀 병합하기", fn:null,
+    keywords:["셀 병합","합치기"],
+    summary:"여러 셀을 하나로 합쳐서 제목처럼 사용하기",
+    steps:[
+      "합치고 싶은 셀들을 드래그해서 선택해요.",
+      "홈 탭에서 '병합하고 가운데 맞춤' 버튼을 눌러요.",
+      "병합된 셀은 다시 눌러서 취소할 수 있어요."
+    ]
+  },
+  {
+    id:"sort", category:"데이터 정리", title:"데이터 정렬하기", fn:null,
+    keywords:["정렬","오름차순","내림차순","순서"],
+    summary:"표 데이터를 크기순, 이름순 등으로 정렬",
+    steps:[
+      "정렬할 표 안의 셀 하나를 클릭해요 (전체를 선택할 필요 없어요).",
+      "데이터 탭에서 '오름차순' 또는 '내림차순' 버튼을 눌러요.",
+      "여러 기준으로 정렬하려면 데이터 탭 > 정렬을 눌러 기준을 여러 개 추가해요."
+    ]
+  },
+  {
+    id:"filter", category:"데이터 정리", title:"필터로 원하는 데이터만 보기", fn:null,
+    keywords:["필터","자동 필터","걸러내기"],
+    summary:"조건에 맞는 행만 화면에 남기고 나머지는 숨기기",
+    steps:[
+      "표 안의 셀 하나를 클릭한 뒤 데이터 탭 > 필터를 눌러요. 제목 행에 화살표 버튼이 생겨요.",
+      "원하는 열의 화살표를 눌러 보고 싶은 값만 체크해요.",
+      "필터를 해제하려면 다시 데이터 탭 > 필터를 눌러요."
+    ],
+    shortcuts:[["Ctrl","Shift","L"]]
+  },
+  {
+    id:"table", category:"데이터 정리", title:"표로 변환해서 관리하기 쉽게 만들기", fn:null,
+    keywords:["표 만들기","테이블","ctrl+t"],
+    summary:"데이터 범위를 정식 '표'로 만들면 정렬, 필터, 서식이 자동으로 따라옴",
+    steps:[
+      "표로 만들 범위 안의 셀을 클릭해요.",
+      "Ctrl + T 를 누르고, 머리글이 포함되어 있으면 체크박스를 확인한 뒤 확인을 눌러요.",
+      "표로 변환하면 새 행을 추가할 때 서식과 수식이 자동으로 이어져요."
+    ],
+    shortcuts:[["Ctrl","T"]]
+  },
+  {
+    id:"chart", category:"차트와 표", title:"차트 만들기", fn:null,
+    keywords:["차트","그래프","시각화"],
+    summary:"표 데이터를 막대그래프, 꺾은선그래프 등으로 시각화",
+    steps:[
+      "차트로 만들 데이터 범위를 선택해요 (제목 포함).",
+      "삽입 탭에서 원하는 차트 종류(막대형, 꺾은선형, 원형 등)를 선택해요.",
+      "차트를 클릭하면 나타나는 '차트 디자인' 탭에서 색상과 스타일을 바꿀 수 있어요."
+    ],
+    shortcuts:[["Alt","F1"]]
+  },
+  {
+    id:"pivot", category:"차트와 표", title:"피벗 테이블로 데이터 요약하기", fn:null,
+    keywords:["피벗","피벗테이블","요약"],
+    summary:"많은 양의 데이터를 원하는 기준으로 자동 집계",
+    steps:[
+      "데이터 범위 안의 셀을 클릭한 뒤 삽입 탭 > 피벗 테이블을 눌러요.",
+      "새 워크시트에 피벗 테이블이 만들어지면, 오른쪽 필드 목록에서 원하는 항목을 '행', '열', '값' 영역으로 드래그해요.",
+      "예를 들어 '부서'를 행에, '매출'을 값에 넣으면 부서별 매출 합계가 자동으로 계산돼요."
+    ]
+  },
+  {
+    id:"sheet-manage", category:"기본 조작", title:"시트 추가하고 이름 바꾸기", fn:null,
+    keywords:["시트","워크시트","탭 추가"],
+    summary:"하단의 시트 탭을 추가, 삭제, 이름 변경하기",
+    steps:[
+      "화면 아래쪽 시트 탭 옆의 + 버튼을 누르면 새 시트가 추가돼요.",
+      "시트 탭을 더블클릭하면 이름을 바로 바꿀 수 있어요.",
+      "시트 탭에서 마우스 오른쪽 버튼을 누르면 삭제, 이동, 복사 메뉴가 나와요."
+    ]
+  },
+  {
+    id:"row-col", category:"기본 조작", title:"행/열 삽입, 삭제, 숨기기", fn:null,
+    keywords:["행 삽입","열 삽입","숨기기","삭제"],
+    summary:"필요한 곳에 행이나 열을 끼워 넣거나 지우고, 잠시 안 보이게 숨기기",
+    steps:[
+      "행 번호나 열 머리글에서 마우스 오른쪽 버튼을 눌러요.",
+      "'삽입'을 누르면 그 자리에 새 행/열이 생기고, '삭제'를 누르면 지워져요.",
+      "'숨기기'를 누르면 데이터는 남아있는 채로 화면에서만 안 보이게 돼요. 다시 보려면 앞뒤 행/열을 함께 선택한 뒤 '숨기기 취소'를 눌러요."
+    ]
+  },
+  {
+    id:"save-format", category:"기본 조작", title:"저장하기와 파일 형식 (xlsx, csv)", fn:null,
+    keywords:["저장","파일형식","xlsx","csv"],
+    summary:"작업한 내용을 잃지 않도록 저장하고, 상황에 맞는 파일 형식 고르기",
+    steps:[
+      "Ctrl + S 를 눌러 저장해요. 처음 저장할 때는 파일 이름과 위치를 정해요.",
+      "다른 형식으로 저장하려면 파일 > 다른 이름으로 저장에서 파일 형식을 선택해요.",
+      "일반적인 작업은 .xlsx, 다른 프로그램과 데이터만 주고받을 때는 .csv 형식을 사용해요."
+    ],
+    shortcuts:[["Ctrl","S"]]
+  }
+];
+
+const $ = (id) => document.getElementById(id);
+let query = "";
+
+function matches(item, q){
+  if(!q) return true;
+  const hay = [item.title, item.summary, item.category, item.fn || "", ...(item.keywords||[])]
+    .join(" ").toLowerCase();
+  return hay.includes(q.toLowerCase());
+}
+
+function render(){
+  const q = query.trim();
+  const filtered = guide.filter(item => matches(item, q));
+
+  $("resultCount").textContent = q ? `검색 결과 ${filtered.length}개` : `전체 ${guide.length}개 항목`;
+
+  const results = $("results");
+  if(filtered.length === 0){
+    results.innerHTML = `<div class="empty">"${escapeHtml(q)}"에 대한 결과를 찾지 못했어요.<br>다른 단어로 검색해보세요.</div>`;
+    return;
+  }
+
+  const byCategory = {};
+  filtered.forEach(item => {
+    if(!byCategory[item.category]) byCategory[item.category] = [];
+    byCategory[item.category].push(item);
+  });
+
+  results.innerHTML = Object.entries(byCategory).map(([cat, items]) => `
+    <div class="category-block">
+      <div class="category-title">${cat}</div>
+      ${items.map(item => cardHtml(item)).join("")}
+    </div>
+  `).join("");
+
+  results.querySelectorAll(".card-head").forEach(head => {
+    head.addEventListener("click", () => {
+      head.closest(".card").classList.toggle("open");
+    });
+  });
+}
+
+function cardHtml(item){
+  const shortcutsHtml = (item.shortcuts && item.shortcuts.length) ? item.shortcuts.map(combo =>
+    `<div class="shortcut-row">단축키: ${combo.map(k => `<kbd>${k}</kbd>`).join(' + ')}</div>`
+  ).join("") : "";
+  const exampleHtml = item.example ? `
+    <div class="example-box"><span class="ex-label">${item.example.label}</span>${escapeHtml(item.example.code)}</div>
+  ` : "";
+  return `
+    <div class="card" id="card-${item.id}">
+      <div class="card-head">
+        <div class="card-title-group">
+          <span class="card-title">${item.title}</span>
+          <span class="card-summary">${item.summary}</span>
+        </div>
+        ${item.fn ? `<span class="card-fn">${item.fn}</span>` : ""}
+        <span class="chevron">▶</span>
+      </div>
+      <div class="card-body">
+        <ol>${item.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+        ${exampleHtml}
+        ${shortcutsHtml}
+      </div>
+    </div>
+  `;
+}
+
+function escapeHtml(s){
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+$("searchInput").addEventListener("input", (e) => {
+  query = e.target.value;
+  render();
+});
+
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    query = chip.dataset.q;
+    $("searchInput").value = query;
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
